@@ -50,9 +50,18 @@ with container:
         delta='+120%'
     )
 
-st.dataframe(
-    df,
-    column_config={
-        'price': st.column_config.NumberColumn('Цена',format='$ %.2f')
-    }
+# st.dataframe(
+#     df,
+#     column_config={
+#         'price': st.column_config.NumberColumn('Цена',format='$ %.2f')
+#     }
+# )
+
+agg_df = df.groupby('category').price.mean().reset_index()
+st.dataframe(agg_df)
+
+st.download_button(
+    'Скчать CSV',
+    agg_df.to_csv(index=False),
+    file_name='report.csv'
 )

@@ -14,29 +14,26 @@ def read_file(path):
 df = read_file('data.csv')
 
 
-# @st.cache_data
-# def prepare_data(df):
-#     return (
-#         df[df['price'] > 500]
-#         .groupby('category')['price']
-#         .sum()
-#         .sort_values(ascending=False)
-#     )
+avg_price = df.price.mean()
+total_quantity = df.quantity.sum()
+revenue = (df.price * df.quantity).sum()
 
-# category_sales = prepare_data(df)
+container = st.container()
 
-# st.bar_chart(category_sales)
+st.metric(
+    'Средняя цена',
+    f'{avg_price:,.2f}',
+    delta='+12%'
+)
 
-category = st.selectbox('Категория', df['category'].unique())
+st.metric(
+    'Общее количество',
+    total_quantity,
+    delta='+15%'
+)
 
-@st.cache_data
-def calculate_sales(df, category):
-    return (
-        df[df['category'] == category]
-        .groupby('product')['price']
-        .sum()
-    )
-
-sales = calculate_sales(df, category)
-
-st.bar_chart(sales)
+st.metric(
+    'Общая прибыль',
+    f'${revenue:,.2f}',
+    delta='+120%'
+)

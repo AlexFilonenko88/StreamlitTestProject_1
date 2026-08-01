@@ -59,8 +59,9 @@ with container:
 
 agg_df = df.groupby('category').price.mean().reset_index()
 edited_data = st.data_editor(
-    agg_df,
-    num_rows='dynamic'
+    df,
+    num_rows='dynamic',
+    disabled=['id']
 )
 
 st.download_button(

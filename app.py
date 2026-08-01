@@ -58,10 +58,13 @@ with container:
 # )
 
 agg_df = df.groupby('category').price.mean().reset_index()
-st.dataframe(agg_df)
+edited_data = st.data_editor(
+    agg_df,
+    num_rows='dynamic'
+)
 
 st.download_button(
     'Скчать CSV',
-    agg_df.to_csv(index=False),
+    edited_data.to_csv(index=False),
     file_name='report.csv'
 )

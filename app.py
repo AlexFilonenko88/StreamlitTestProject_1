@@ -14,11 +14,16 @@ def read_file(path):
 
 df = read_file('data.csv')
 
+# message user
+#  error warning info
+st.success('Успешно обработан')
+
 
 avg_price = df.price.mean()
 total_quantity = df.quantity.sum()
 revenue = (df.price * df.quantity).sum()
 
+# progress bar
 container = st.container()
 
 progress = st.progress(0)

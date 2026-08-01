@@ -1,3 +1,4 @@
+import time
 import streamlit as st
 import pandas as pd
 
@@ -20,23 +21,29 @@ revenue = (df.price * df.quantity).sum()
 
 container = st.container()
 
-st.metric(
-    'Средняя цена',
-    f'{avg_price:,.2f}',
-    delta='+12%'
-)
+progress = st.progress(0)
+for value in [25, 50, 75, 100]:
+    progress.progress(value)
+    time.sleep(1)
 
-st.metric(
-    'Общее количество',
-    total_quantity,
-    delta='+15%'
-)
+with container:
+    st.metric(
+        'Средняя цена',
+        f'{avg_price:,.2f}',
+        delta='+12%'
+    )
 
-st.metric(
-    'Общая прибыль',
-    f'${revenue:,.2f}',
-    delta='+120%'
-)
+    st.metric(
+        'Общее количество',
+        total_quantity,
+        delta='+15%'
+    )
+
+    st.metric(
+        'Общая прибыль',
+        f'${revenue:,.2f}',
+        delta='+120%'
+    )
 
 st.dataframe(
     df,

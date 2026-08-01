@@ -37,3 +37,10 @@ st.metric(
     f'${revenue:,.2f}',
     delta='+120%'
 )
+
+st.dataframe(
+    df,
+    column_config={
+        'price': st.column_config.NumberColumn('Цена',format='$ %.2f')
+    }
+)

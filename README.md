@@ -1,7 +1,7 @@
 # Streamlit-приложение для анализа и редактирования данных о продажах
 
-Публикация на https://streamlit.io/cloud
-(https://apptestproject1-kkt8wsyxkdglyffgspgb7q.streamlit.app/)
+Публикация на https://streamlit.io/cloud, проект
+https://apptestproject1-kkt8wsyxkdglyffgspgb7q.streamlit.app/
 
 Интерактивный дашборд для работы с CSV-файлом (`data.csv`), содержащим данные о товарах (цена, количество, категория и т.д.).
 

@@ -1,3 +1,4 @@
+import time
 import streamlit as st
 import pandas as pd
 
@@ -13,30 +14,45 @@ def read_file(path):
 
 df = read_file('data.csv')
 
+# message user
+#  error warning info
+st.success('Успешно обработан')
 
-# @st.cache_data
-# def prepare_data(df):
-#     return (
-#         df[df['price'] > 500]
-#         .groupby('category')['price']
-#         .sum()
-#         .sort_values(ascending=False)
-#     )
 
-# category_sales = prepare_data(df)
+avg_price = df.price.mean()
+total_quantity = df.quantity.sum()
+revenue = (df.price * df.quantity).sum()
 
-# st.bar_chart(category_sales)
+# progress bar
+container = st.container()
 
-category = st.selectbox('Категория', df['category'].unique())
+progress = st.progress(0)
+for value in [25, 50, 75, 100]:
+    progress.progress(value)
+    time.sleep(1)
 
-@st.cache_data
-def calculate_sales(df, category):
-    return (
-        df[df['category'] == category]
-        .groupby('product')['price']
-        .sum()
+with container:
+    st.metric(
+        'Средняя цена',
+        f'{avg_price:,.2f}',
+        delta='+12%'
     )
 
-sales = calculate_sales(df, category)
+    st.metric(
+        'Общее количество',
+        total_quantity,
+        delta='+15%'
+    )
 
-st.bar_chart(sales)
+    st.metric(
+        'Общая прибыль',
+        f'${revenue:,.2f}',
+        delta='+120%'
+    )
+
+st.dataframe(
+    df,
+    column_config={
+        'price': st.column_config.NumberColumn('Цена',format='$ %.2f')
+    }
+)

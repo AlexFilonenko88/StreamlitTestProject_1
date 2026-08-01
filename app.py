@@ -4,10 +4,15 @@ import pandas as pd
 
 @st.cache_data
 def read_file(path):
-    return pd.read_csv(path)
+    if 'df' in st.session_state:
+        return st.session_state['df']
+    else:
+        df = pd.read_csv(path)
+        st.session_state['df'] = df
+        return df
 
 df = read_file('data.csv')
-st.dataframe(df)
+
 
 # @st.cache_data
 # def prepare_data(df):
